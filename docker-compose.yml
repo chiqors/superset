@@ -33,6 +33,8 @@ services:
       ADMIN_USERNAME: "admin"
       ADMIN_PASSWORD: "admin"
       ADMIN_EMAIL: "admin@superset.com"
+      STARROCKS_URI: "starrocks://root:@starrocks-fe:9030/default_catalog.analytics"
+      STARROCKS_DB_NAME: "StarRocks-analytics"
     volumes:
       - ./data:/data:ro
     restart: unless-stopped
