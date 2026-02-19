@@ -2,6 +2,13 @@ FROM apache/superset:6.0.0
 
 USER root
 
+RUN apt-get update && apt-get install -y \
+    python3-dev \
+    default-libmysqlclient-dev \
+    build-essential \
+    pkg-config \
+  && rm -rf /var/lib/apt/lists/*
+
 RUN . /app/.venv/bin/activate && uv pip install --no-cache-dir duckdb==1.4.3 duckdb-engine==0.17.0 pyhive psycopg2-binary starrocks mysqlclient
 
 COPY --chown=superset superset_config.py /app/
