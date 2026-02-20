@@ -9,8 +9,6 @@ fi
 
 superset init
 
-superset set_database_uri -d DuckDB-memory -u duckdb:///:memory: || true
-
 if [ -n "${STARROCKS_URI:-}" ]; then
   superset set_database_uri -d "${STARROCKS_DB_NAME:-StarRocks-analytics}" -u "${STARROCKS_URI}"
   superset shell <<PY

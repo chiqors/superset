@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
     pkg-config \
   && rm -rf /var/lib/apt/lists/*
 
-RUN . /app/.venv/bin/activate && uv pip install --no-cache-dir duckdb==1.4.3 duckdb-engine==0.17.0 pyhive psycopg2-binary starrocks mysqlclient
+RUN . /app/.venv/bin/activate && uv pip install --no-cache-dir pyhive psycopg2-binary starrocks mysqlclient
 
 COPY --chown=superset superset_config.py /app/
 COPY --chown=superset start_superset.sh /app/
